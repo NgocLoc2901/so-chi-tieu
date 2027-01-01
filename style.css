@@ -47,3 +47,27 @@ nav button[data-tab=them] span{width:56px;height:56px;margin-top:-26px;border-ra
 #vao input:not([type=checkbox]){border-radius:30px;padding:10px 20px;border:2px solid #e4d8fb;background:#faf7ff}
 #vao .chinh{border:0;border-radius:30px;min-height:52px;background:linear-gradient(90deg,#6a2cf0,#e8408f,#ff9a3d);box-shadow:0 6px 16px #e8408f55}
 #quen{border:0;color:#6a2cf0;background:none}
+.ngoai nav{display:none}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:14px}.apps button{border:0;border-radius:24px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:700;box-shadow:0 3px 12px #17307a14}
+.apps span{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-size:40px}
+textarea{width:100%;font:inherit;border-radius:12px;border:1px solid #ccd2e6;padding:10px}.ghi p{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Giao diện tối */
+:root{color-scheme:dark}
+body,.khoa{background:radial-gradient(circle at 50% 0,#24382f,#0b100f 420px) #0b100f;color:#eef3f0}
+.the,nav,.apps button{background:#17201d;border:1px solid #ffffff12;box-shadow:none;color:#eef3f0;border-radius:22px}
+button,input,select,textarea,label.anh{background:#212c28;border-color:#ffffff1a;color:#eef3f0}
+.chinh,#vao .chinh{background:#e9e58f;border-color:#e9e58f;color:#141a12;box-shadow:none}
+.to,#vao h2{color:#a8e6dc}.xoa{color:#ff9d94}.it{color:#8fe3b4}.canhbao{background:#33301a;color:#f3e9a8}
+.dong,.cot,.lich button,.tat button,nav button,#quen{background:transparent}
+.dong{border-bottom-color:#ffffff14}.dong small,.mo{color:#9fb0a9}
+header{background:linear-gradient(135deg,#17463d,#101a17)}.bia{background:linear-gradient(135deg,#123c34,#2d5c4e 55%,#6b6a34)}
+#vao input:not([type=checkbox]){background:#17201d;border-color:#ffffff1f}
+.cot i,.cotnho i{background:#e6c8ff}.cot.chon,.lich .chon{background:#2c3a35}.lich small{color:#ff9d94}
+.tron div{background:#17201d}nav{border-radius:24px 24px 0 0}nav button.chon{color:#e9e58f;box-shadow:none}
+nav button[data-tab=them] span{background:#e9e58f;border-color:#17201d;box-shadow:none}
+.giua{text-align:center}p.giua{margin:8px 0 0}
+.tuan{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.tuan div{background:#17201d;border-radius:14px;padding:6px 0;display:flex;flex-direction:column}.tuan .nay{background:#e9e58f;color:#141a12}
+.chonmat{display:flex;justify-content:space-between;margin:10px 0}.chonmat button{font-size:24px;border-radius:50%;width:52px;height:52px;padding:0}
+.ba{display:grid;grid-template-columns:repeat(3,1fr)}.ba b{display:block;font-size:24px}
+.cotnho{display:flex;justify-content:space-around;align-items:flex-end;height:110px;text-align:center}.cotnho i{display:block;width:30px;border-radius:9px}
+.apps{grid-template-columns:repeat(3,1fr);gap:10px}.apps button{min-height:122px;font-size:14px;padding:6px}.apps span{width:56px;height:56px;border-radius:18px;font-size:30px}

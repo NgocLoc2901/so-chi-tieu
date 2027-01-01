@@ -23,3 +23,9 @@ Cập nhật như trên. Biểu tượng ngoài màn hình chính có thể vẫ
 
 ## Bản 8: màn hình đăng nhập mới
 Cập nhật như trên. Mật khẩu và dữ liệu giữ nguyên.
+
+## Bản 9: màn hình chính nhiều app
+Sao lưu, tải **tất cả file** (có file mới `them.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại. Mật khẩu và dữ liệu chi tiêu giữ nguyên. Sao lưu gồm cả các app mới.
+
+## Bản 10: giao diện tối
+Sao lưu, tải tất cả file (có file mới `dep.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại.

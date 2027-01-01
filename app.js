@@ -132,6 +132,7 @@ caidat(){
 }};
 function ve(){
   if(!key)return;
+  document.body.classList.toggle('ngoai',!['tongquan','them','thongke','caidat'].includes(tab));
   man.innerHTML=VE[tab]();
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('chon',b.dataset.tab===tab));
 }
@@ -218,7 +219,7 @@ document.addEventListener('change',async e=>{
     t.value='';
     if(!hopLe(d))return alert('File hỏng, hoặc sai mật khẩu/PIN của file. Dữ liệu hiện tại vẫn giữ nguyên.');
     if(!confirm(`Ghi đè toàn bộ dữ liệu bằng ${d.khoan.length} khoản chi trong file?`))return;
-    await ghi(s=>{s('khoan').clear();s('muc').clear();d.muc.forEach(m=>s('muc').put(m));d.khoan.forEach(k=>s('khoan').put(k));if(Array.isArray(d.codinh)){s('codinh').clear();d.codinh.filter(c=>c&&c.id&&c.ten&&Number.isSafeInteger(c.soTien)&&c.soTien>0).forEach(c=>s('codinh').put(c))}});
+    await ghi(s=>{s('khoan').clear();s('muc').clear();d.muc.forEach(m=>s('muc').put(m));d.khoan.forEach(k=>s('khoan').put(k));for(const n of ['cv','tq','ngu','hd','nk','tt'])if(Array.isArray(d[n])){s(n).clear();d[n].filter(x=>x&&typeof x.id==='string').forEach(x=>s(n).put(x))}if(Array.isArray(d.codinh)){s('codinh').clear();d.codinh.filter(c=>c&&c.id&&c.ten&&Number.isSafeInteger(c.soTien)&&c.soTien>0).forEach(c=>s('codinh').put(c))}});
     await nap();ve();alert('Đã khôi phục xong.');
   }
 });
