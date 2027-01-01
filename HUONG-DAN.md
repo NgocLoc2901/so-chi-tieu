@@ -1,18 +1,16 @@
-# Nâng cấp Sổ chi tiêu (bản 2)
+# Sổ chi tiêu, bản 5 (chỉ dùng mật khẩu, không PIN)
 
-## Trước khi tải lên
-Mở app cũ trên điện thoại → Cài đặt → **Sao lưu**. File này chưa mã hóa: giữ đến khi bản mới chạy đúng, rồi xóa.
+## Cập nhật
+1. Nếu app đang mở được, vào Cài đặt → Sao lưu.
+2. Repository `so-chi-tieu` → **Add file → Upload files** → kéo tất cả file vào → **Commit changes**.
+3. Đợi 5–10 phút, bật mạng, mở app, đợi 10 giây, đóng hẳn, mở lại. Không gỡ app, không xóa dữ liệu trình duyệt.
 
-## Đưa lên GitHub
-1. Giải nén, mở repository `so-chi-tieu` → **Add file → Upload files**.
-2. Kéo **tất cả file** trong thư mục vào (có file mới `kho.js`) → **Commit changes**.
-3. Đợi 5–10 phút. Trên điện thoại: bật mạng, mở app, đợi 10 giây, đóng hẳn, mở lại.
-4. Thấy màn hình tạo mật khẩu là đã lên bản mới. Đừng gỡ app, đừng xóa dữ liệu trình duyệt.
-
-## Lần đầu
-Đặt mật khẩu (từ 10 ký tự, nên là vài từ ghép lại) và PIN 6 số. Khoản chi cũ được tự chuyển sang dạng mã hóa. Kiểm tra lại tổng tiền, rồi **Sao lưu** ngay.
+## Lần mở đầu
+- Đang có mật khẩu và PIN: nhập cả hai một lần cuối.
+- Đang không khóa: tạo mật khẩu (từ 10 ký tự).
+Sau đó kiểm tra tổng tiền và sao lưu lại.
 
 ## Cần nhớ
-- **Quên mật khẩu hoặc PIN là mất dữ liệu.** File sao lưu cũng cần đúng mật khẩu và PIN lúc tạo nó.
-- Rời app là tự khóa. Khi đang chọn ảnh, file hoặc chia sẻ thì được 60 giây.
+- Quên mật khẩu là mất dữ liệu.
+- Khôi phục file sao lưu cũ có PIN vẫn cần PIN của file đó.
 - File CSV không mã hóa.

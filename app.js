@@ -32,6 +32,29 @@ async function nap(){
 const BIEU={anuong:'🍜',dilai:'🛵',shopee:'🛍️',hoadon:'🧾',suckhoe:'💊',khac:'📦'};
 const hinh=m=>m?.anh?.startsWith('data:image/')?`<img class="av" alt="" src="${an(m.anh)}">`:`<span class="av">${BIEU[m?.id]||an([...(m?.ten||'?')][0])}</span>`;
 let anSo=false, thangNgay='';
+const coDinh=()=>kho.codinh||[];
+const boDau=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+function soSanh(){
+  const d=new Date(), t=bayGio().slice(0,7);
+  d.setDate(1);d.setMonth(d.getMonth()-1);
+  const tr=`${d.getFullYear()}-${hai(d.getMonth()+1)}`;
+  const cua=(p,id)=>tong(khoan.filter(k=>k.thoiGian.startsWith(p)&&(!id||k.mucId===id)));
+  const chu=x=>anSo?'••••••':x===0?'bằng nhau':`<span class="${x>0?'xoa':'it'}">${x>0?'▲ nhiều hơn':'▼ ít hơn'} ${tien(Math.abs(x))}</span>`;
+  if(!cua(tr)) return '<div class="the">Tháng trước chưa có dữ liệu để so sánh.</div>';
+  return `<details class="the"><summary>So với tháng trước: ${chu(cua(t)-cua(tr))}</summary><p><small>Tháng này tính đến hôm nay, so với cả tháng trước.</small></p>${muc.filter(m=>cua(t,m.id)||cua(tr,m.id)).map(m=>`<div class="hang">${hinh(m)}<span class="gian">${an(m.ten)}</span>${chu(cua(t,m.id)-cua(tr,m.id))}</div>`).join('')}</details>`;
+}
+function theCoDinh(){
+  if(!coDinh().length) return '';
+  const t=bayGio().slice(0,7);
+  return `<div class="the"><b>Khoản cố định tháng này</b>${coDinh().map(c=>{const roi=khoan.some(k=>k.cdId===c.id&&k.thoiGian.startsWith(t));return `<div class="hang"><span class="gian">${an(c.ten)}<br><small>${anSo?'••••••':tien(c.soTien)}</small></span><button class="${roi?'':'chinh'}" data-a="ghicd" data-id="${an(c.id)}">${roi?'✓ Đã ghi':'Ghi'}</button></div>`}).join('')}</div>`;
+}
+function tim(q){
+  const chu=boDau(q.trim()), so=/^[\d.,\s₫]+$/.test(chu)?chu.replace(/\D/g,''):'';
+  $('#ds').hidden=!!chu;
+  const a=chu?khoan.filter(k=>boDau(k.ghiChu||'').includes(chu)||(so&&String(k.soTien).includes(so))):[];
+  $('#kq').innerHTML=chu?`<p>${a.length} khoản, tổng ${tien(tong(a))}</p><div class="the">${a.map(dong).join('')||'Không tìm thấy.'}</div>`:'';
+}
+document.addEventListener('input',e=>{if(key&&e.target.id==='tim')tim(e.target.value)});
 const dong=k=>`<button class="dong hang" data-a="sua" data-id="${an(k.id)}">${hinh(muc.find(m=>m.id===k.mucId))}<span class="gian">${an(tenMuc(k.mucId))}<small>${ngayVN(k.thoiGian)} ${k.thoiGian.slice(11,16)} ${an(k.ghiChu||'')}</small></span><b>${tien(k.soTien)}</b></button>`;
 const canSaoLuu=()=>khoan.length&&Date.now()-(meta.saoLuu||meta.moc)>7*864e5;
 
@@ -40,11 +63,13 @@ tongquan(){
   const h=bayGio(), ngay={};
   khoan.forEach(k=>(ngay[k.thoiGian.slice(0,10)]??=[]).push(k));
   const s=n=>anSo?'••••••':tien(n);
-  return `<header><h1>Sổ chi tiêu</h1><button data-a="khoa">Khóa 🔒</button></header>
+  return `<header><h1>Sổ chi tiêu</h1></header>
   <div class="the noi"><div class="hang"><span>Chi tháng này</span><button data-a="mat">${anSo?'Hiện':'Ẩn'} số</button></div><div class="to">${s(tong(khoan.filter(k=>k.thoiGian.startsWith(h.slice(0,7)))))}</div>Hôm nay: <b>${s(tong(ngay[h.slice(0,10)]||[]))}</b></div>
   <div class="the tat">${[['data-tab="them"','➕','Ghi chi'],['data-tab="thongke"','📊','Thống kê'],['data-a="saoluu"','💾','Sao lưu'],['data-tab="caidat"','🗂️','Mục chi']].map(([a,b,c])=>`<button ${a}><span class="av">${b}</span>${c}</button>`).join('')}</div>
   ${canSaoLuu()?'<div class="the canhbao">Đã hơn 7 ngày chưa sao lưu.</div>':''}
-  ${Object.entries(ngay).map(([d,a])=>`<h2 class="hang"><span>${ngayVN(d)}</span><span>${tien(tong(a))}</span></h2><div class="the">${a.map(dong).join('')}</div>`).join('')||'<p>Chưa có khoản chi nào. Bấm “Thêm” để ghi khoản đầu tiên.</p>'}`;
+  ${soSanh()}${theCoDinh()}
+  <input id="tim" type="search" aria-label="Tìm khoản chi" placeholder="🔍 Tìm theo ghi chú hoặc số tiền"><div id="kq"></div><div id="ds">
+  ${Object.entries(ngay).map(([d,a])=>`<h2 class="hang"><span>${ngayVN(d)}</span><span>${tien(tong(a))}</span></h2><div class="the">${a.map(dong).join('')}</div>`).join('')||'<p>Chưa có khoản chi nào. Bấm “Thêm” để ghi khoản đầu tiên.</p>'}</div>`;
 },
 them(){
   return `<h1>${nhap.id?'Sửa khoản chi':'Thêm khoản chi'}</h1><div class="the to" id="so">${tien(+nhap.so)}</div>
@@ -82,9 +107,12 @@ thongke(){
 },
 caidat(){
   return `<h1>Cài đặt</h1><h2>Mục chi</h2><div class="the">${muc.map(m=>`<div class="hang">${hinh(m)}<span class="gian">${an(m.ten)}</span><span><label class="anh">Ảnh<input type="file" accept="image/*" data-anh="${an(m.id)}" hidden></label> <button data-a="doiten" data-id="${an(m.id)}">Đổi tên</button> ${m.id==='khac'?'':`<button class="xoa" data-a="xoamuc" data-id="${an(m.id)}">Xóa</button>`}</span></div>`).join('')}<button class="rong" data-a="themmuc">Thêm mục</button></div>
+  <h2>Khoản chi cố định</h2><div class="the">${coDinh().map(c=>`<div class="hang"><span class="gian">${an(c.ten)}: ${tien(c.soTien)}<br><small>${an(tenMuc(c.mucId))}</small></span><button class="xoa" data-a="xoacd" data-id="${an(c.id)}">Xóa</button></div>`).join('')}
+  <input id="cdten" placeholder="Tên, ví dụ Tiền nhà" aria-label="Tên khoản cố định"><input id="cdso" inputmode="numeric" placeholder="Số tiền (đồng)" aria-label="Số tiền"><select id="cdmuc" aria-label="Mục">${muc.map(m=>`<option value="${an(m.id)}" ${m.id==='hoadon'?'selected':''}>${an(m.ten)}</option>`).join('')}</select><button class="rong" data-a="themcd">Thêm khoản cố định</button></div>
+  <button class="rong" data-a="khoa">Khóa sổ ngay 🔒</button>
   <h2>Dữ liệu</h2><div class="the">Sao lưu lần cuối: ${meta.saoLuu?new Date(meta.saoLuu).toLocaleDateString('vi-VN'):'chưa lần nào'}${canSaoLuu()?' <b class="xoa">(nên sao lưu ngay)</b>':''}
-  <button class="chinh rong" data-a="saoluu">Sao lưu (đã mã hóa)</button><button class="rong" data-a="csv">Xuất CSV cho Excel</button><p class="canhbao">File CSV không mã hóa, ai mở cũng đọc được.</p>
-  <p>Khôi phục. Nếu file dùng mật khẩu khác hiện tại, nhập vào đây trước:</p><input id="fmk" type="password" placeholder="Mật khẩu của file"><input id="fpin" type="password" inputmode="numeric" placeholder="PIN của file"><p>Chọn file:<input type="file" id="tep" accept=".json,application/json"></p></div>`;
+  <button class="chinh rong" data-a="saoluu">Sao lưu (JSON)</button><button class="rong" data-a="csv">Xuất CSV cho Excel</button>
+  <p>Khôi phục từ file sao lưu:<input type="file" id="tep" accept=".json,application/json"></p></div>`;
 }};
 function ve(){
   if(!key)return;
@@ -113,7 +141,19 @@ function hopLe(d){
   return ids.has('khac')&&d.khoan.every(k=>k&&chuoi(k.id)&&Number.isSafeInteger(k.soTien)&&k.soTien>0&&ids.has(k.mucId)&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(k.thoiGian));
 }
 const VIEC={
-khoa(){khoa();return false}, mat(){anSo=!anSo},
+khoa(){mo();return false},
+async themcd(){
+  const ten=$('#cdten').value.trim(), soTien=+$('#cdso').value.replace(/\D/g,'');
+  if(!ten||!soTien||!Number.isSafeInteger(soTien)){alert('Hãy nhập tên và số tiền.');return false}
+  const mucId=$('#cdmuc').value;await ghi(s=>s('codinh').put({id:maMoi(),ten,soTien,mucId}));
+},
+async xoacd(id){if(!confirm('Xóa khoản cố định này? Các khoản đã ghi vẫn giữ nguyên.'))return false;await ghi(s=>s('codinh').delete(id))},
+async ghicd(id){
+  const c=coDinh().find(x=>x.id===id);
+  if(khoan.some(k=>k.cdId===id&&k.thoiGian.startsWith(bayGio().slice(0,7)))&&!confirm('Tháng này đã ghi rồi. Ghi thêm lần nữa?'))return false;
+  await ghi(s=>s('khoan').put({id:maMoi(),cdId:id,soTien:c.soTien,mucId:c.mucId,ghiChu:c.ten,thoiGian:bayGio()}));
+},
+mat(){anSo=!anSo},
 phim(p){nhap.so=p==='⌫'?nhap.so.slice(0,-1):(nhap.so+p).replace(/^0+/,'').slice(0,12);$('#so').textContent=tien(+nhap.so);return false},
 chonmuc(id){nhap.mucId=id},
 async luu(){
@@ -129,7 +169,7 @@ async themmuc(){const ten=prompt('Tên mục mới:')?.trim();if(ten)await ghi(s
 async doiten(id){const ten=prompt('Tên mới:',tenMuc(id))?.trim();if(ten)await ghi(s=>s('muc').put({id,ten}))},
 async xoamuc(id){
   if(!confirm(`Xóa mục “${tenMuc(id)}”? Các khoản chi trong mục sẽ chuyển sang Khác.`))return false;
-  await ghi(s=>{s('muc').delete(id);khoan.filter(k=>k.mucId===id).forEach(k=>s('khoan').put({...k,mucId:'khac'}))});
+  await ghi(s=>{s('muc').delete(id);khoan.filter(k=>k.mucId===id).forEach(k=>s('khoan').put({...k,mucId:'khac'}));coDinh().filter(c=>c.mucId===id).forEach(c=>s('codinh').put({...c,mucId:'khac'}))});
   if(nhap.mucId===id)nhap.mucId='khac';
 },
 async saoluu(){
@@ -161,11 +201,11 @@ document.addEventListener('change',async e=>{
     t.value='';
     if(!hopLe(d))return alert('File hỏng, hoặc sai mật khẩu/PIN của file. Dữ liệu hiện tại vẫn giữ nguyên.');
     if(!confirm(`Ghi đè toàn bộ dữ liệu bằng ${d.khoan.length} khoản chi trong file?`))return;
-    await ghi(s=>{s('khoan').clear();s('muc').clear();d.muc.forEach(m=>s('muc').put(m));d.khoan.forEach(k=>s('khoan').put(k))});
+    await ghi(s=>{s('khoan').clear();s('muc').clear();d.muc.forEach(m=>s('muc').put(m));d.khoan.forEach(k=>s('khoan').put(k));if(Array.isArray(d.codinh)){s('codinh').clear();d.codinh.filter(c=>c&&c.id&&c.ten&&Number.isSafeInteger(c.soTien)&&c.soTien>0).forEach(c=>s('codinh').put(c))}});
     await nap();ve();alert('Đã khôi phục xong.');
   }
 });
 nhap=moi();
-moDB().then(d=>{db=d;navigator.storage?.persist?.();return khoa()})
+moDB().then(d=>{db=d;navigator.storage?.persist?.();return mo()})
   .catch(()=>man.textContent='Không mở được dữ liệu. Đừng dùng chế độ ẩn danh, rồi tải lại trang.');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
