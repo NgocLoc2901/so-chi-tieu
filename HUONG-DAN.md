@@ -14,3 +14,12 @@ Sau đó kiểm tra tổng tiền và sao lưu lại.
 - Quên mật khẩu là mất dữ liệu.
 - Khôi phục file sao lưu cũ có PIN vẫn cần PIN của file đó.
 - File CSV không mã hóa.
+
+## Bản 6: lịch và biểu đồ tròn
+Cập nhật như trên, mật khẩu giữ nguyên. Vào Thống kê → tích mục (hoặc Chọn tất cả) → **Lịch** (thay cho Theo ngày) hoặc **Biểu đồ tròn**.
+
+## Bản 7: biểu tượng mới
+Cập nhật như trên. Biểu tượng ngoài màn hình chính có thể vẫn là hình cũ. **Đừng gỡ app để đổi hình** nếu chưa sao lưu, vì có thể mất dữ liệu.
+
+## Bản 8: màn hình đăng nhập mới
+Cập nhật như trên. Mật khẩu và dữ liệu giữ nguyên.

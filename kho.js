@@ -33,11 +33,16 @@ async function mo(){
   document.body.classList.add('khoa');man.innerHTML='';
   const x=await layMeta('kho');
   const o=(id,nhan,them='')=>`<label>${nhan}<input id="${id}" type="password" required ${them}></label>`;
-  man.innerHTML=`<form id="vao" class="the"><h1>🔒 Sổ chi tiêu</h1>
+  man.innerHTML=`<div class="bia"><i></i><i></i><i></i>
+  <svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#ffe259"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+  <circle cx="60" cy="60" r="56" fill="#fff"/><circle cx="60" cy="72" r="30" fill="url(#lg)"/><path d="M48 66l12 13 12-13M60 79v14M50 82h20" fill="none" stroke="#7a3cf0" stroke-width="5" stroke-linecap="round"/><path d="M60 42V26" stroke="#12a66a" stroke-width="5" stroke-linecap="round"/><path d="M60 32C44 34 38 24 38 16C52 14 60 22 60 32ZM61 28C62 16 72 10 84 12C84 24 74 31 61 28Z" fill="#2fd18b"/></svg>
+  <h1>Sổ chi tiêu</h1><p>Ghi từng đồng, lớn từng ngày</p></div>
+  <form id="vao"><h2>${x?'Chào mừng trở lại!':'Xin chào!'}</h2>
   ${x?'':'<p class="canhbao">Quên mật khẩu là mất toàn bộ dữ liệu, kể cả file sao lưu. Không ai lấy lại được.</p>'}
   ${o('mk',x?'Mật khẩu':'Tạo mật khẩu (ít nhất 10 ký tự)',x?'':'minlength="10"')}${x?'':o('mk2','Nhập lại mật khẩu')}
   ${x&&!x.v?'<p class="canhbao">Nhập PIN cũ lần cuối. Từ lần sau chỉ cần mật khẩu.</p>'+o('pin','PIN cũ','inputmode="numeric"'):''}
   <button class="chinh rong">${x?'Mở sổ':'Tạo mật khẩu'}</button><p id="loi" class="xoa" role="alert"></p>
+  <label class="tich"><input type="checkbox" id="hien">Hiện mật khẩu</label>
   ${x?'<button type="button" class="rong" id="quen">Quên mật khẩu?</button>':''}</form>`;
 }
 // Mã hóa bằng mật khẩu, giải thử, rồi mới ghi đè và xóa bản cũ trong cùng một lần ghi
@@ -87,6 +92,7 @@ document.addEventListener('click',async e=>{
     await giaoDich(s=>{['khoan','muc','meta'].forEach(n=>s(n).clear());MAC_DINH.forEach(m=>s('muc').put(m));s('meta').put({k:'moc',v:Date.now()})});await mo();
   }
 },true);
+document.addEventListener('change',e=>{if(e.target.id==='hien')for(const i of ['mk','mk2','pin']){const o=$('#'+i);if(o)o.type=e.target.checked?'text':'password'}});
 document.addEventListener('cancel',()=>cho=false,true);
 document.addEventListener('visibilitychange',()=>{
   if(!key)return;

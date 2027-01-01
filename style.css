@@ -27,3 +27,23 @@ nav button{flex:1;border:0;border-radius:0;min-height:62px;font-size:13px;paddin
 nav button.chon{color:#17307a;font-weight:700;box-shadow:inset 0 3px #d6334c}
 .khoa nav{display:none}
 summary{min-height:44px;cursor:pointer}.it{color:#0b7a45}
+.tron{width:220px;height:220px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center}
+.tron div{width:140px;height:140px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.o{width:14px;height:14px;border-radius:4px;flex:none}
+.lich{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;padding:6px}
+.lich button{min-width:0;min-height:52px;padding:2px 0;border:0;font-size:15px}
+.lich small{display:block;font-size:11px;color:#b3261e;min-height:15px}.lich .chon{background:#e8edfb}
+.av{width:46px;height:46px;font-size:24px;box-shadow:0 3px 8px #17307a33}
+.tat .av{width:58px;height:58px;font-size:29px}
+.tat button:nth-child(1) .av{background:#ff8a65}.tat button:nth-child(2) .av{background:#4fc3f7}.tat button:nth-child(3) .av{background:#81c784}.tat button:nth-child(4) .av{background:#ffd54f}
+nav button span{font-size:26px;line-height:1.2}
+nav button[data-tab=them] span{width:56px;height:56px;margin-top:-26px;border-radius:50%;background:linear-gradient(135deg,#ff7a59,#d6334c);display:grid;place-items:center;box-shadow:0 4px 12px #d6334c66;border:3px solid #fff}
+.khoa{background:#fff}.khoa main{padding:0 0 24px}
+.bia{position:relative;overflow:hidden;text-align:center;color:#fff;background:linear-gradient(135deg,#6a2cf0,#e8408f 55%,#ff9a3d);padding:calc(30px + env(safe-area-inset-top)) 16px 64px;border-radius:0 0 50% 50%/0 0 48px 48px}
+.bia h1{margin:8px 0 0;font-size:30px}.bia p{margin:0}.bia svg{position:relative}
+.bia i{position:absolute;border-radius:50%;background:#ffffff26;width:150px;height:150px;top:-50px;left:-40px}
+.bia i:nth-child(2){left:auto;right:-30px;top:60px;width:100px;height:100px;background:#33e0ff4d}.bia i:nth-child(3){left:24px;top:150px;width:46px;height:46px;background:#ffe2598c}
+#vao{padding:8px 24px}#vao h2{text-align:center;font-size:24px;color:#4a1fb8}
+#vao input:not([type=checkbox]){border-radius:30px;padding:10px 20px;border:2px solid #e4d8fb;background:#faf7ff}
+#vao .chinh{border:0;border-radius:30px;min-height:52px;background:linear-gradient(90deg,#6a2cf0,#e8408f,#ff9a3d);box-shadow:0 6px 16px #e8408f55}
+#quen{border:0;color:#6a2cf0;background:none}

@@ -1,4 +1,4 @@
-const BAN='sochitieu-v5'; // Mỗi lần sửa app: tăng số này
+const BAN='sochitieu-v8'; // Mỗi lần sửa app: tăng số này
 const TEP=['./','index.html','style.css','app.js','kho.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(BAN).then(c=>c.addAll(TEP.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k.startsWith('sochitieu-')&&k!==BAN).map(k=>caches.delete(k)))).then(()=>clients.claim())));

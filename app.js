@@ -30,8 +30,9 @@ async function nap(){
   chon=new Set([...chon].filter(id=>muc.some(m=>m.id===id)));
 }
 const BIEU={anuong:'🍜',dilai:'🛵',shopee:'🛍️',hoadon:'🧾',suckhoe:'💊',khac:'📦'};
-const hinh=m=>m?.anh?.startsWith('data:image/')?`<img class="av" alt="" src="${an(m.anh)}">`:`<span class="av">${BIEU[m?.id]||an([...(m?.ten||'?')][0])}</span>`;
-let anSo=false, thangNgay='';
+const mauIcon=id=>({anuong:'#ffb74d',dilai:'#4fc3f7',shopee:'#ff8a65',hoadon:'#aed581',suckhoe:'#f48fb1',khac:'#b39ddb'})[id]||`hsl(${[...String(id)].reduce((t,c)=>(t*31+c.charCodeAt(0))%360,0)} 70% 72%)`;
+const hinh=m=>m?.anh?.startsWith('data:image/')?`<img class="av" alt="" src="${an(m.anh)}">`:`<span class="av" style="background:${mauIcon(m?.id)}">${BIEU[m?.id]||an([...(m?.ten||'?')][0])}</span>`;
+let anSo=false, thangNgay='', ngayChon='';
 const coDinh=()=>kho.codinh||[];
 const boDau=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function soSanh(){
@@ -88,14 +89,29 @@ thongke(){
   if(!chon.size) return h+'<p>Tích ít nhất một mục ở trên để xem thống kê.</p>';
   h+=`<div class="the">Tổng từ trước đến nay<div class="to">${tien(tong(a))}</div>
   ${chon.size>1?muc.filter(m=>chon.has(m.id)).map(m=>`<div class="hang"><span>${an(m.ten)}</span><b>${tien(tong(a.filter(k=>k.mucId===m.id)))}</b></div>`).join(''):''}</div>
-  <div class="hang"><button class="rong ${che==='thang'?'chinh':''}" data-a="che" data-id="thang">Theo tháng</button><button class="rong ${che==='nam'?'chinh':''}" data-a="che" data-id="nam">Theo năm</button><button class="rong ${che==='ngay'?'chinh':''}" data-a="che" data-id="ngay">Theo ngày</button></div>`;
+  <div class="hang"><button class="rong ${che==='thang'?'chinh':''}" data-a="che" data-id="thang">Theo tháng</button><button class="rong ${che==='nam'?'chinh':''}" data-a="che" data-id="nam">Theo năm</button><button class="rong ${che==='ngay'?'chinh':''}" data-a="che" data-id="ngay">Lịch</button><button class="rong ${che==='tron'?'chinh':''}" data-a="che" data-id="tron">Biểu đồ tròn</button></div>`;
   if(!a.length) return h+'<p>Các mục đã tích chưa có khoản chi nào.</p>';
   const cacNam=[...new Set(a.map(k=>+k.thoiGian.slice(0,4)))].sort((x,y)=>y-x);
   if(che==='nam') return h+`<div class="the">${cacNam.map(n=>`<div class="hang"><span>Năm ${n}</span><b>${tien(tong(a.filter(k=>k.thoiGian.startsWith(n+'-'))))}</b></div>`).join('')}</div>`;
-  if(che==='ngay'){
+  if(che==='tron'||che==='ngay'){
     thangNgay||=bayGio().slice(0,7);
-    const nhom={};a.filter(k=>k.thoiGian.startsWith(thangNgay)).forEach(k=>(nhom[k.thoiGian.slice(0,10)]??=[]).push(k));
-    return h+`<p><input type="month" id="tn" aria-label="Chọn tháng" value="${thangNgay}"></p>`+(Object.entries(nhom).map(([d,x])=>`<h2 class="hang"><span>${ngayVN(d)}</span><span>${tien(tong(x))}</span></h2><div class="the">${x.map(dong).join('')}</div>`).join('')||'<p>Tháng này không có khoản chi.</p>');
+    const t=a.filter(k=>k.thoiGian.startsWith(thangNgay));
+    h+=`<p><input type="month" id="tn" aria-label="Chọn tháng" value="${thangNgay}"></p>`;
+    if(che==='tron'){
+      if(!t.length) return h+'<p>Tháng này không có khoản chi.</p>';
+      const mau=['#e53935','#039be5','#43a047','#fb8c00','#8e24aa','#fdd835','#00897b','#6d4c41','#3949ab','#d81b60'], ca=tong(t);
+      const p=muc.map(m=>({m,so:tong(t.filter(k=>k.mucId===m.id))})).filter(x=>x.so).sort((x,y)=>y.so-x.so);
+      let g=0;const lat=p.map((x,i)=>{const dau=g;g+=x.so/ca*100;return `${mau[i%10]} ${dau}% ${g}%`});
+      return h+`<div class="the"><div class="tron" role="img" aria-label="Tỷ lệ chi theo mục" style="background:conic-gradient(${lat})"><div><b>${tien(ca)}</b></div></div>${p.map((x,i)=>`<div class="hang"><i class="o" style="background:${mau[i%10]}"></i><span class="gian">${an(x.m.ten)}</span><span>${Math.round(x.so/ca*100)}%</span><b>${tien(x.so)}</b></div>`).join('')}</div>`;
+    }
+    const [y,th]=thangNgay.split('-').map(Number), trong=(new Date(y,th-1,1).getDay()+6)%7, so=new Date(y,th,0).getDate();
+    const gon=n=>n>=1e6?+(n/1e6).toFixed(1)+'tr':n>=1e3?Math.round(n/1e3)+'k':n;
+    let o=['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(trong);
+    for(let d=1;d<=so;d++){const n=`${thangNgay}-${hai(d)}`,c=tong(t.filter(k=>k.thoiGian.startsWith(n)));
+      o+=`<button class="${n===ngayChon?'chon':''}" data-a="ngay" data-id="${n}">${d}<small>${c?gon(c):''}</small></button>`}
+    h+=`<div class="the lich">${o}</div>`;
+    if(ngayChon.startsWith(thangNgay)){const x=t.filter(k=>k.thoiGian.startsWith(ngayChon));h+=`<h2 class="hang"><span>${ngayVN(ngayChon)}</span><span>${tien(tong(x))}</span></h2><div class="the">${x.map(dong).join('')||'Không có khoản chi.'}</div>`}
+    return h;
   }
   if(!cacNam.includes(nam)) nam=cacNam[0];
   const theo=Array.from({length:12},(_,i)=>a.filter(k=>k.thoiGian.startsWith(`${nam}-${hai(i+1)}`)));
@@ -141,6 +157,7 @@ function hopLe(d){
   return ids.has('khac')&&d.khoan.every(k=>k&&chuoi(k.id)&&Number.isSafeInteger(k.soTien)&&k.soTien>0&&ids.has(k.mucId)&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(k.thoiGian));
 }
 const VIEC={
+ngay(n){ngayChon=n},
 khoa(){mo();return false},
 async themcd(){
   const ten=$('#cdten').value.trim(), soTien=+$('#cdso').value.replace(/\D/g,'');
