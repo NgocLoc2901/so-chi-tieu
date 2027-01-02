@@ -29,9 +29,3 @@ Sao lưu, tải **tất cả file** (có file mới `them.js`), đợi vài phú
 
 ## Bản 10: giao diện tối
 Sao lưu, tải tất cả file (có file mới `dep.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại.
-
-## Bản 11: Nhật ký mới
-Sao lưu, tải tất cả file (có file mới `nk.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại.
-
-## Bản 12: LIFE OS
-Sao lưu, tải tất cả file (có file mới `life.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại.

@@ -17,7 +17,7 @@ function giaoDich(viec){return new Promise((ok,loi)=>{const t=db.transaction(['k
 function ghi(viec){
   const chay=async()=>{
     const k=key;if(!k)throw new Error('Đã khóa');
-    const moiKho=structuredClone(kho);for(const n of ['codinh','cv','ngu','hd','nk','tt','sk'])moiKho[n]??=[];moiKho.tq??=TQ0();
+    const moiKho=structuredClone(kho);for(const n of ['codinh','cv','ngu','hd','nk','tt'])moiKho[n]??=[];moiKho.tq??=TQ0();
     viec(n=>n==='meta'?{put:x=>moiKho.meta[x.k]=x.v}:{
       put(x){const i=moiKho[n].findIndex(y=>y.id===x.id);i<0?moiKho[n].push(x):moiKho[n][i]={...moiKho[n][i],...x}},
       delete(id){moiKho[n]=moiKho[n].filter(y=>y.id!==id)},
