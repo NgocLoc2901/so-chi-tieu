@@ -11,9 +11,9 @@ VE.nhatky=()=>{
   const tuan=[6,5,4,3,2,1,0].map(i=>{const d=ngayTruoc(i);return `<button class="${d===nkNgay?'chon':''}" data-a="nkngay" data-id="${d}"><small>${['CN','T2','T3','T4','T5','T6','T7'][new Date(d+'T12:00').getDay()]}</small>${+d.slice(8)}<i class="${tat.some(x=>x.luc.startsWith(d))?'co':''}"></i></button>`}).join('');
   let truoc='';
   const dongTG=a.map(x=>{const d=x.luc.slice(0,10), dau=d!==truoc?`<h2 class="ngaytg">${ngayVN(d)}</h2>`:'';truoc=d;
-    return `<div class="ghi">${dau}<div class="moc"><time>${x.luc.slice(11,16)}</time><span class="nut">${net(LOAI[x.loai]||LOAI['Suy nghĩ'])}</span><article><small>${an(x.loai)}</small><p>${an(x.chu)}</p><button data-a="nksua" data-id="${an(x.id)}">Sửa</button>${nutXoa('nk',x.id)}</article></div></div>`}).join('');
+    return `<div class="ghi">${dau}<div class="moc"><time>${x.luc.slice(11,16)}</time><span class="nut">${net(LOAI[x.loai]||LOAI['Suy nghĩ'])}</span><article><small>${an(x.loai)}</small><h3>${an(x.td||'')}</h3><p>${an(x.chu)}</p><button data-a="nksua" data-id="${an(x.id)}">Sửa</button>${nutXoa('nk',x.id)}</article></div></div>`}).join('');
   return `<button data-tab="home">‹ Trang chủ</button><h1 class="tua">Nhật ký</h1><p class="mo">${tat.length} ghi chép</p><div class="dai">${tuan}</div>
-  ${nkMo?`<div class="the"><select id="nkloai" aria-label="Loại">${Object.keys(LOAI).map(l=>`<option ${sua?.loai===l?'selected':''}>${l}</option>`).join('')}</select><textarea id="nkchu" rows="6" placeholder="Hôm nay có gì đáng nhớ?">${sua?an(sua.chu):''}</textarea><div class="hang"><button data-a="nkmo">Hủy</button><button class="chinh" data-a="themnk">${sua?'Lưu sửa':'Lưu'}</button></div></div>`:''}
+  ${nkMo?`<div class="the"><select id="nkloai" aria-label="Loại">${Object.keys(LOAI).map(l=>`<option ${sua?.loai===l?'selected':''}>${l}</option>`).join('')}</select><input id="nktd" placeholder="Tiêu đề" value="${an(sua?.td||'')}"><textarea id="nkchu" rows="6" placeholder="Hôm nay có gì đáng nhớ?">${sua?an(sua.chu):''}</textarea><div class="hang"><button data-a="nkmo">Hủy</button><button class="chinh" data-a="themnk">${sua?'Lưu sửa':'Lưu'}</button></div></div>`:''}
   <input id="timnk" type="search" placeholder="Tìm trong nhật ký" aria-label="Tìm ghi chú">${dongTG||'<p class="mo">Chưa có ghi chép nào.</p>'}${nkMo?'':'<button class="noinut" data-a="nkmo" aria-label="Viết mới">+</button>'}`;
 };
 Object.assign(VIEC,{
@@ -21,9 +21,9 @@ Object.assign(VIEC,{
   nkmo(){nkMo=!nkMo;nkSua=''},
   nksua(id){nkSua=id;nkMo=true;scrollTo(0,0)},
   async themnk(){
-    const c=$('#nkchu').value.trim(), loai=$('#nkloai').value;if(!c)return false;
+    const c=$('#nkchu').value.trim(), loai=$('#nkloai').value, td=$('#nktd').value.trim();if(!c)return false;
     const cu=ds('nk').find(x=>x.id===nkSua);
-    await ghi(s=>s('nk').put(cu?{id:cu.id,loai,chu:c}:{id:maMoi(),loai,chu:c,luc:bayGio()}));
+    await ghi(s=>s('nk').put(cu?{id:cu.id,loai,td,chu:c}:{id:maMoi(),loai,td,chu:c,luc:bayGio()}));
     nkMo=false;nkSua='';nkNgay='';
   }
 });
