@@ -30,17 +30,5 @@ Sao lưu, tải **tất cả file** (có file mới `them.js`), đợi vài phú
 ## Bản 10: giao diện tối
 Sao lưu, tải tất cả file (có file mới `dep.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại.
 
-## Bản 11: Nhật ký mới
-Sao lưu, tải tất cả file (có file mới `nk.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại.
-
-## Bản 12: LIFE OS
-Sao lưu, tải tất cả file (có file mới `life.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại.
-
-## Bản 13: Hẹn giờ
-Cập nhật như trên (có file mới `hengio.js`). Mở mục Thêm → Hẹn giờ, bấm Bắt đầu và chọn **Cho phép** thông báo.
-
-## Bản 14: 120 ngày và Hôm nay học gì
-Cập nhật như trên (có file mới `ct.js`). Hai mục này ở cuối Trang chủ và trong mục Thêm.
-
-## Bản 15: đếm ngược có việc cần làm
-Cập nhật như trên. Dữ liệu giữ nguyên.
+## Bản 16: 120 ngày, Hôm nay học gì, Hẹn giờ
+Sao lưu, tải **tất cả file** (có `ct.js`, `hengio.js`), đợi vài phút, mở app, đóng hẳn rồi mở lại. Mật khẩu và dữ liệu giữ nguyên.

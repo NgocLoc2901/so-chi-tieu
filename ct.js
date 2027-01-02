@@ -9,13 +9,13 @@ function dem(){
   return {bd,qua:Math.max(0,Math.min(120,qua)),con:Math.max(0,120-qua),dich:dich.toLocaleDateString('vi-VN')};
 }
 const homNayHoc=()=>ct('lich')['t'+new Date().getDay()]||'';
-APP.push(['demnguoc',net('M6 3h12M6 21h12M7 3c0 6 10 6 10 9S7 15 7 21M17 3c0 6-10 6-10 9s10 3 10 9'),'Đếm ngược 120 ngày','#262624'],['hoc',net('M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14'),'Hôm nay học gì','#262624']);
+APP.push(['demnguoc','⏳','120 ngày','#2f5fe0'],['hoc','📚','Hôm nay học gì','#128a5b']);
 VE.demnguoc=()=>{
   const d=dem(), a=ds('ct').filter(x=>x.viec), n=a.filter(x=>x.xong).length, p=a.length?Math.round(n/a.length*100):0, tg=d?Math.round(d.qua/120*100):0;
   const h=c=>`<div class="hang"><button data-a="xongct" data-id="${an(c.id)}" aria-label="Đánh dấu xong">${c.xong?'☑':'☐'}</button><span class="gian">${c.xong?`<s>${an(c.ten)}</s>`:an(c.ten)}</span>${nutXoa('ct',c.id)}</div>`;
   return dau('120 ngày chuyển việc')+(d?`<div class="the giua"><div class="socl">${d.con}</div><p>ngày còn lại · đích ${d.dich}</p></div>
   <div class="the"><div class="hang"><span>Thời gian đã trôi qua</span><b>${tg}%</b></div><progress max="120" value="${d.qua}" aria-label="Thời gian đã trôi qua"></progress><small>${d.qua}/120 ngày</small></div>`:'')+
-  `<div class="the giua"><div class="vongct" role="img" aria-label="Công việc đã xong ${p}%" style="background:conic-gradient(#6ea8ff ${p}%,#8884 0)"><div><b>${p}%</b></div></div><p>Đã xong ${n}/${a.length} việc</p></div>
+  `<div class="the giua"><div class="vongct" role="img" aria-label="Công việc đã xong ${p}%" style="background:conic-gradient(#a8e6dc ${p}%,#8884 0)"><div><b>${p}%</b></div></div><p>Đã xong ${n}/${a.length} việc</p></div>
   <h2>Việc cần làm</h2><div class="the"><input id="vcten" placeholder="Ví dụ: Sửa CV"><button class="chinh rong" data-a="themvc">Thêm việc</button>${[...a].sort((x,y)=>x.xong-y.xong).map(h).join('')}</div>
   <div class="the"><label>Ngày bắt đầu<input id="bd" type="date" value="${d?d.bd:ngayTruoc(0)}"></label><button class="rong ${d?'':'chinh'}" data-a="batdau">${d?'Đổi ngày':'Bắt đầu đếm'}</button></div>`;
 };
