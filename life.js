@@ -45,7 +45,7 @@ VE.lich=()=>{
   `<div class="hang"><button data-a="lui" data-id="-1" aria-label="Trước">‹</button><b>Tháng ${d.getMonth()+1}, ${d.getFullYear()}</b><button data-a="lui" data-id="1" aria-label="Sau">›</button></div>`+
   (luoi?`<div class="lich7">${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<small>${t}</small>`).join('')}${luoi}</div>`:'')+`<h2>${ngayVN(ngayL)}</h2>${cua(ngayL)||trong('Ngày này chưa có gì.')}`;
 };
-VE.khac=()=>`<h1>Thêm</h1>${APP.filter(a=>['tongquan','nhatky','giacngu','caidat'].includes(a[0])).map(a=>`<button class="dg rong" data-tab="${a[0]}"><span class="bt">${a[1]}</span>${a[2]}</button>`).join('')}`;
+VE.khac=()=>`<h1>Thêm</h1>${APP.filter(a=>['tongquan','nhatky','giacngu','hengio','demnguoc','hoc','caidat'].includes(a[0])).map(a=>`<button class="dg rong" data-tab="${a[0]}"><span class="bt">${a[1]}</span>${a[2]}</button>`).join('')}`;
 Object.assign(VIEC,{
   mof(){form=form?'':'moi'}, sua(v){form=v;scrollTo(0,0)}, loc(v){loc=v}, xem(v){xem=v}, chonngay(v){ngayL=v},
   lui(s){const d=new Date(ngayL+'T12:00');if(xem==='thang'){d.setDate(1);d.setMonth(d.getMonth()+ +s)}else d.setDate(d.getDate()+ +s*(xem==='tuan'?7:1));ngayL=iso(d)},
